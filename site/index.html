@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X Virality Skills Preview</title>
+    <style>
+      :root {
+        --bg: #f4f8fc;
+        --panel: rgba(255, 255, 255, 0.88);
+        --text: #132238;
+        --muted: #52657f;
+        --line: rgba(19, 34, 56, 0.1);
+        --accent: #0ea5e9;
+        --accent-warm: #f97316;
+        --shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Inter, system-ui, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 32%),
+          radial-gradient(circle at top right, rgba(249, 115, 22, 0.14), transparent 24%),
+          linear-gradient(180deg, #f7fbff 0%, #eef4fa 100%);
+      }
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 56px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        align-items: center;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .hero-copy { padding: 40px; }
+      .eyebrow {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(14, 165, 233, 0.1);
+        color: #0369a1;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 20px 0 12px;
+        font-size: clamp(2.3rem, 5vw, 4rem);
+        line-height: 0.95;
+      }
+      p { color: var(--muted); line-height: 1.65; }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 26px;
+      }
+      .stat {
+        padding: 18px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(19, 34, 56, 0.08);
+      }
+      .stat strong { display: block; font-size: 1.6rem; }
+      .hero-art img, .gallery img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 24px;
+      }
+      .panel { padding: 24px; }
+      .panel h2, .panel h3 { margin-top: 0; }
+      ul { margin: 0; padding-left: 18px; color: var(--muted); }
+      .gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 24px;
+      }
+      @media (max-width: 900px) {
+        .hero, .grid, .gallery { grid-template-columns: 1fr; }
+        .hero-copy { padding: 28px; }
+        .stats { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="card hero-copy">
+          <span class="eyebrow">Standalone AI Skill Repo</span>
+          <h1>X Virality Skills</h1>
+          <p>
+            A source-grounded skill package that teaches AI agents how to draft,
+            score, and de-risk X posts using the public For You algorithm.
+          </p>
+          <div class="stats">
+            <div class="stat"><strong>337</strong>Reference checks</div>
+            <div class="stat"><strong>82</strong>Unit and regression tests</div>
+            <div class="stat"><strong>5</strong>Tooling CLIs</div>
+          </div>
+        </div>
+        <div class="card hero-art">
+          <img src="../skills/x-virality/assets/x-virality-hero.png" alt="Hero artwork for X Virality Skills" />
+        </div>
+      </section>
+      <section class="grid" aria-label="Repository highlights">
+        <article class="card panel">
+          <h2>What the repo ships</h2>
+          <ul>
+            <li>A standalone `skills/x-virality/` package for Codex, Claude Code, and compatible agents.</li>
+            <li>Source snapshots from the public X For You code used by the skill references.</li>
+            <li>Python tooling for verification, manifests, scoring, checklist walks, and measurement loops.</li>
+          </ul>
+        </article>
+        <article class="card panel">
+          <h2>Validation loop</h2>
+          <ul>
+            <li>`pytest` covers unit and regression scenarios.</li>
+            <li>`verify_refs` keeps every cited algorithm path resolvable.</li>
+            <li>Playwright smoke checks confirm this preview page renders correctly.</li>
+          </ul>
+        </article>
+        <article class="card panel">
+          <h2>Project mapping</h2>
+          <ul>
+            <li>`llm-project-mapper` is installed into the repo to provide operational docs and agent guardrails.</li>
+            <li>Architecture, setup, and domain maps live under `docs/` and `.specs/`.</li>
+            <li>The repo is ready for publish, tag, and reuse.</li>
+          </ul>
+        </article>
+      </section>
+      <section class="gallery" aria-label="Illustrations">
+        <div class="card">
+          <img src="../skills/x-virality/assets/x-virality-pipeline.png" alt="Pipeline illustration showing ranking and distribution stages" />
+        </div>
+        <div class="card panel">
+          <h3>Signals the skill optimizes for</h3>
+          <p>
+            Follow intent, replies, shares, dwell time, photo expands, and qualified
+            video views. The skill also teaches agents how to avoid freshness decay,
+            VF labels, muted keyword collisions, and author-diversity penalties.
+          </p>
+          <p>
+            The same repo also includes compatibility artifacts like `AGENTS.md`,
+            `tota.skill.json`, and OpenAI packaging metadata for easier distribution.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

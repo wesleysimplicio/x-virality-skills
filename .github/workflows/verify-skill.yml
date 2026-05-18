@@ -1,0 +1,63 @@
+name: verify x-virality skill
+
+on:
+  pull_request:
+    paths:
+      - "skills/x-virality/**"
+      - "src/**"
+      - "tests/**"
+      - "site/**"
+      - "tools/**"
+      - "pyproject.toml"
+      - "package.json"
+      - "playwright.config.ts"
+      - ".github/workflows/verify-skill.yml"
+      - "AGENTS.md"
+      - "tota.skill.json"
+  push:
+    branches: [main]
+    paths:
+      - "skills/x-virality/**"
+      - "src/**"
+      - "tests/**"
+      - "site/**"
+      - "tools/**"
+      - "pyproject.toml"
+      - "package.json"
+      - "playwright.config.ts"
+      - ".github/workflows/verify-skill.yml"
+      - "AGENTS.md"
+      - "tota.skill.json"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package + test deps
+        run: python -m pip install .[test]
+
+      - name: Install Node dependencies
+        run: npm install
+
+      - name: Install Playwright browser
+        run: npx playwright install chromium --with-deps
+
+      - name: Verify source references resolve
+        run: x-virality-verify-refs
+
+      - name: Verify generated agent artifacts in sync
+        run: x-virality-generate-agents --check
+
+      - name: Run pytest
+        run: pytest -v
+
+      - name: Run Playwright smoke test
+        run: npx playwright test --project=chromium

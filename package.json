@@ -1,0 +1,12 @@
+{
+  "name": "x-virality-skills",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Preview and Playwright smoke checks for the x-virality skill repository.",
+  "scripts": {
+    "test:e2e": "playwright test --project=chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

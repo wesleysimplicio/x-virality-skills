@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x-virality-skills"
+version = "0.1.0"
+description = "Python tooling, CLIs, and tests for the x-virality skill bundle."
+readme = "AGENTS.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+x-virality-checklist = "x_virality_tools.checklist_cli:console_main"
+x-virality-generate-agents = "x_virality_tools.generate_agents:console_main"
+x-virality-measurement = "x_virality_tools.measurement_loop:console_main"
+x-virality-score-simulator = "x_virality_tools.score_simulator:console_main"
+x-virality-verify-refs = "x_virality_tools.verify_refs:console_main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

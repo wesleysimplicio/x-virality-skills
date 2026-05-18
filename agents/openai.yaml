@@ -1,0 +1,7 @@
+interface:
+  display_name: "X Virality"
+  short_description: "Optimize X posts for reach"
+  default_prompt: "Use $x-virality to rewrite this X post for stronger replies, follows, shares, and dwell time."
+
+policy:
+  allow_implicit_invocation: true
