@@ -4,6 +4,10 @@ A portable skill for AI agents that teaches them to write X content tuned to the
 
 The skill is source-grounded: every claim points back to a file in `home-mixer/`, `phoenix/`, `thunder/`, `grox/`, or `candidate-pipeline/`. When the algorithm changes, the skill should change with it, and `tools/verify_refs.py` is the guardrail that checks those citations.
 
+![X Virality hero](assets/x-virality-hero.png)
+
+![X Virality pipeline](assets/x-virality-pipeline.png)
+
 ## Files
 
 ```text
@@ -28,8 +32,7 @@ skills/x-virality/
     |-- score_simulator.py
     |-- checklist_cli.py
     |-- generate_agents.py
-    |-- measurement_loop.py
-    `-- tests/
+    `-- measurement_loop.py
 ```
 
 ## Install
@@ -46,10 +49,10 @@ cp -R skills/x-virality ~/.codex/skills/
 
 ### Optional compatibility artifacts
 
-If a runtime still expects repo-root `AGENTS.md` or `tota.skill.json`, regenerate them with:
+If a runtime still expects repo-root `AGENTS.md` or `tota.skill.json`, regenerate them from the full repository checkout or from an installed `x-virality-skills` package:
 
 ```bash
-python skills/x-virality/tools/generate_agents.py
+python -m x_virality_tools.generate_agents
 ```
 
 ## Scope
@@ -64,8 +67,13 @@ This skill is for organic content on X. It does not cover:
 ## Tests
 
 ```bash
-pip install pytest
-python skills/x-virality/tools/verify_refs.py
-python skills/x-virality/tools/generate_agents.py --check
-pytest skills/x-virality/tools/tests -v
+python -m pip install -e .[test]
+python -m x_virality_tools.verify_refs
+python -m x_virality_tools.generate_agents --check
+python -m pytest -v
 ```
+
+## Tooling note
+
+Copying only `skills/x-virality/` is enough to use the skill with an agent runtime.
+Source-grounded verification and compatibility artifact generation are repository-level release checks and require the full `x-virality-skills` checkout or the installed Python package.

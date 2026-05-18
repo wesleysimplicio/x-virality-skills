@@ -1,13 +1,18 @@
 # Tools
 
-Five scripts plus pytest suites. They are packaged to work from the standalone `skills/x-virality/` layout.
+Five scripts plus pytest suites.
+
+The skill payload itself can be copied and used on its own, but the release-oriented tooling is split into two modes:
+
+- `checklist_cli.py`, `score_simulator.py`, and `measurement_loop.py` are useful from the skill payload itself.
+- `verify_refs.py` and `generate_agents.py` require the full `x-virality-skills` repository checkout or an installed `x-virality-skills` package, because they depend on the bundled source snapshot and repo-root artifacts.
 
 ## `verify_refs.py`
 
 Walks every `.md` in the skill folder, extracts paths cited inside backticks, and asserts each one resolves to a real file in this repo.
 
 ```bash
-python skills/x-virality/tools/verify_refs.py
+python -m x_virality_tools.verify_refs
 ```
 
 ## `score_simulator.py`
@@ -32,8 +37,8 @@ Regenerates optional compatibility artifacts at repo root:
 - `tota.skill.json`
 
 ```bash
-python skills/x-virality/tools/generate_agents.py
-python skills/x-virality/tools/generate_agents.py --check
+python -m x_virality_tools.generate_agents
+python -m x_virality_tools.generate_agents --check
 ```
 
 ## `measurement_loop.py`
@@ -51,6 +56,6 @@ Logs persist to `skills/x-virality/measurements/<post_id>.json`.
 ## Tests
 
 ```bash
-pip install pytest
-pytest skills/x-virality/tools/tests -v
+python -m pip install -e .[test]
+python -m pytest -v
 ```

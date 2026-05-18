@@ -65,9 +65,9 @@ npm install
 ## Validation
 
 ```bash
-x-virality-verify-refs
-x-virality-generate-agents --check
-pytest -v
+python -m x_virality_tools.verify_refs
+python -m x_virality_tools.generate_agents --check
+python -m pytest -v
 npx playwright test --project=chromium
 ```
 

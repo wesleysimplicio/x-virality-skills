@@ -20,9 +20,9 @@
 
 | Rule | Expected behavior | Where implemented | How to test |
 |---|---|---|---|
-| References must resolve | Every cited path should point to a file or directory in the repo or mapped source snapshot | `x_virality_tools.verify_refs` | `x-virality-verify-refs` |
-| Compatibility manifests stay in sync | Repo-root artifacts must reflect `SKILL.md` metadata and file inventory | `x_virality_tools.generate_agents` | `x-virality-generate-agents --check` |
-| Tooling stays regression-safe | Scoring, checklist, measurement, and manifest behavior stay stable | `tests/` | `pytest -v` |
+| References must resolve | Every cited path should point to a file or directory in the repo or mapped source snapshot | `x_virality_tools.verify_refs` | `python -m x_virality_tools.verify_refs` |
+| Compatibility manifests stay in sync | Repo-root artifacts must reflect `SKILL.md` metadata and file inventory | `x_virality_tools.generate_agents` | `python -m x_virality_tools.generate_agents --check` |
+| Tooling stays regression-safe | Scoring, checklist, measurement, and manifest behavior stay stable | `tests/` | `python -m pytest -v` |
 | Visual preview stays healthy | README assets and preview page keep rendering | `site/index.html`, `tests/e2e/smoke.spec.ts` | `npx playwright test --project=chromium` |
 | Mapping stays current | Operational docs evolve with the repo | `docs/`, `.specs/` | docs review in each release PR |
 

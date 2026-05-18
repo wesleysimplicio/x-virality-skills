@@ -24,9 +24,6 @@ IGNORE_TOKENS = {
     "make verify-skill-refs",
 }
 SKIP_FILES = {"ROADMAP.md"}
-SOURCE_REPO_ROOT = PROJECT_ROOT.parent / "source-repo"
-
-
 @dataclass(frozen=True)
 class Reference:
     skill_file: Path
@@ -80,18 +77,10 @@ def _basename_index(root: Path) -> dict[str, list[Path]]:
     return index
 
 
-def _candidate_roots(root: Path) -> list[Path]:
-    roots = [root]
-    if SOURCE_REPO_ROOT.exists():
-        roots.append(SOURCE_REPO_ROOT)
-    return roots
-
-
 def resolve(ref: Reference, root: Path, skill_dir: Path | None = None) -> Path | None:
-    for base_root in _candidate_roots(root):
-        repo_target = base_root / ref.cited_path
-        if repo_target.exists():
-            return repo_target
+    repo_target = root / ref.cited_path
+    if repo_target.exists():
+        return repo_target
 
     file_relative = ref.skill_file.parent / ref.cited_path
     if file_relative.exists():
@@ -103,14 +92,18 @@ def resolve(ref: Reference, root: Path, skill_dir: Path | None = None) -> Path |
             return skill_relative
 
     if "/" not in ref.cited_path:
-        for base_root in _candidate_roots(root):
-            matches = _basename_index(base_root).get(ref.cited_path, [])
-            if matches:
-                return matches[0]
+        matches = _basename_index(root).get(ref.cited_path, [])
+        if matches:
+            return matches[0]
     return None
 
 
 def verify(skill_dir: Path) -> tuple[int, list[tuple[Reference, str]]]:
+    if not skill_dir.exists():
+        raise RuntimeError(
+            "verify_refs requires the full x-virality-skills repository checkout "
+            "because the skill payload and source snapshot must exist on disk."
+        )
     root = repo_root(skill_dir)
     refs: list[Reference] = []
     failures: list[tuple[Reference, str]] = []
@@ -124,7 +117,11 @@ def verify(skill_dir: Path) -> tuple[int, list[tuple[Reference, str]]]:
 
 def main(argv: list[str]) -> int:
     skill_dir = SKILL_DIR if not argv else Path(argv[0]).resolve()
-    checked, failures = verify(skill_dir)
+    try:
+        checked, failures = verify(skill_dir)
+    except RuntimeError as exc:
+        print(f"verify_refs: {exc}")
+        return 2
     if failures:
         print(f"verify_refs: {len(failures)} broken reference(s) out of {checked} checked\n")
         for ref, reason in failures:

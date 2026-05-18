@@ -44,11 +44,14 @@ def parse_frontmatter(skill_md: Path) -> Frontmatter:
 
 
 def list_skill_files(skill_dir: Path) -> list[Path]:
-    return sorted(p for p in skill_dir.rglob("*.md") if "/tests/" not in str(p))
+    return sorted(
+        p for p in skill_dir.rglob("*.md")
+        if "/tests/" not in str(p).replace("\\", "/")
+    )
 
 
 def relative_paths(files: list[Path], root: Path) -> list[str]:
-    return sorted(str(path.relative_to(root)) for path in files)
+    return sorted(path.relative_to(root).as_posix() for path in files)
 
 
 def render_agents_md(fm: Frontmatter, refs: list[str]) -> str:
@@ -96,6 +99,11 @@ def render_tota_skill_json(fm: Frontmatter, refs: list[str]) -> str:
 
 
 def generate(skill_dir: Path = SKILL_DIR) -> dict[Path, str]:
+    if not skill_dir.exists():
+        raise RuntimeError(
+            "generate_agents requires the full x-virality-skills repository checkout "
+            "because it reads skills/x-virality/SKILL.md and writes repo-root artifacts."
+        )
     fm = parse_frontmatter(skill_dir / "SKILL.md")
     refs = relative_paths(list_skill_files(skill_dir), PROJECT_ROOT)
     return {
@@ -115,7 +123,11 @@ def main(argv: list[str]) -> int:
     )
     args = parser.parse_args(argv)
 
-    artifacts = generate()
+    try:
+        artifacts = generate()
+    except RuntimeError as exc:
+        print(f"generate_agents: {exc}")
+        return 2
     drift: list[tuple[Path, str, str]] = []
     for path, expected in artifacts.items():
         actual = path.read_text(encoding="utf-8") if path.exists() else ""

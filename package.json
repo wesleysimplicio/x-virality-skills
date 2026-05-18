@@ -2,8 +2,12 @@
   "name": "x-virality-skills",
   "private": true,
   "version": "0.1.0",
-  "description": "Preview and Playwright smoke checks for the x-virality skill repository.",
+  "description": "Repository automation, docs build, and Playwright smoke checks for x-virality-skills.",
   "scripts": {
+    "lint": "node scripts/lint.js",
+    "lint:fix": "node scripts/lint.js --fix",
+    "test": "python -m pytest -q",
+    "docs:build": "node scripts/sync-docs-site.mjs",
     "test:e2e": "playwright test --project=chromium"
   },
   "devDependencies": {

@@ -6,31 +6,31 @@
 
 When the user's request matches the description above, follow the skill at `skills/x-virality/SKILL.md`. Read referenced files on demand:
 
-  - skills\x-virality\README.md
-  - skills\x-virality\ROADMAP.md
-  - skills\x-virality\SKILL.md
-  - skills\x-virality\checklist.md
-  - skills\x-virality\references\algorithm-signals.md
-  - skills\x-virality\references\distribution\mutual-follow.md
-  - skills\x-virality\references\distribution\new-user.md
-  - skills\x-virality\references\distribution\oon-expansion.md
-  - skills\x-virality\references\distribution\premium.md
-  - skills\x-virality\references\filters-and-vf.md
-  - skills\x-virality\references\multimodal-playbook.md
-  - skills\x-virality\references\photo-playbook.md
-  - skills\x-virality\references\recipes\dwell.md
-  - skills\x-virality\references\recipes\follow-magnet.md
-  - skills\x-virality\references\recipes\quote.md
-  - skills\x-virality\references\recipes\reply-bait.md
-  - skills\x-virality\references\recipes\share.md
-  - skills\x-virality\references\recipes\threads.md
-  - skills\x-virality\references\risk\cadence.md
-  - skills\x-virality\references\risk\freshness.md
-  - skills\x-virality\references\risk\spam-and-brand-safety.md
-  - skills\x-virality\references\risk\vf-labels.md
-  - skills\x-virality\references\scoring-weights.md
-  - skills\x-virality\references\video-playbook.md
-  - skills\x-virality\tools\README.md
+  - skills/x-virality/README.md
+  - skills/x-virality/ROADMAP.md
+  - skills/x-virality/SKILL.md
+  - skills/x-virality/checklist.md
+  - skills/x-virality/references/algorithm-signals.md
+  - skills/x-virality/references/distribution/mutual-follow.md
+  - skills/x-virality/references/distribution/new-user.md
+  - skills/x-virality/references/distribution/oon-expansion.md
+  - skills/x-virality/references/distribution/premium.md
+  - skills/x-virality/references/filters-and-vf.md
+  - skills/x-virality/references/multimodal-playbook.md
+  - skills/x-virality/references/photo-playbook.md
+  - skills/x-virality/references/recipes/dwell.md
+  - skills/x-virality/references/recipes/follow-magnet.md
+  - skills/x-virality/references/recipes/quote.md
+  - skills/x-virality/references/recipes/reply-bait.md
+  - skills/x-virality/references/recipes/share.md
+  - skills/x-virality/references/recipes/threads.md
+  - skills/x-virality/references/risk/cadence.md
+  - skills/x-virality/references/risk/freshness.md
+  - skills/x-virality/references/risk/spam-and-brand-safety.md
+  - skills/x-virality/references/risk/vf-labels.md
+  - skills/x-virality/references/scoring-weights.md
+  - skills/x-virality/references/video-playbook.md
+  - skills/x-virality/tools/README.md
 
 ## How to use
 

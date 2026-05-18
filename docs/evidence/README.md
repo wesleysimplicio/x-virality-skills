@@ -14,7 +14,7 @@ Evidence proves that a change works in the running application, not only in code
 ## Default command
 
 ```bash
-BASE_URL=http://localhost:3000 npx playwright test --project=chromium
+npx playwright test --project=chromium
 ```
 
 ## Checklist

@@ -14,7 +14,7 @@
 - Lint: `not detected`
 - Test: `not detected`
 - Build: `not detected`
-- Evidence: `BASE_URL=http://localhost:3000 npx playwright test --project=chromium`
+- Evidence: `npx playwright test --project=chromium`
 
 ## Estrutura de pastas
 

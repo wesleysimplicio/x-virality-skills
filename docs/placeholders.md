@@ -28,7 +28,7 @@
 | `http://localhost:3000` / `not-applicable` / `http://localhost:3000/` / `not-applicable` | Local-dev URLs and health endpoints. | Human. | `docs/local-setup.md`, `scripts/start.*` |
 | `application-managed login flow` | Auth flow id (e.g. `oauth2-pkce`, `password+jwt`). | Human. | `docs/local-setup.md` |
 | `<DEMO_USER_OR_NONE>` / `<PASSWORD_LOCATION_OR_NONE>` | Demo-credential pointers (never literal passwords). | Human. | `docs/local-setup.md` |
-| `BASE_URL=http://localhost:3000 npx playwright test --project=chromium` | Project-specific evidence capture command. | Human. | `docs/evidence/README.md` |
+| `npx playwright test --project=chromium` | Project-specific evidence capture command. | Human. | `docs/evidence/README.md` |
 | `X Virality Skills` | App name (when distinct from product name). | Human. | `docs/architecture-map.md` |
 | `<LICENSE_PLACEHOLDER>` | License text. | Human (replace with [`LICENSE`](../LICENSE) link). | Historical — already fixed in current `README.md`. |
 

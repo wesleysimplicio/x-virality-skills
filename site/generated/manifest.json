@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-05-18T21:39:54.002Z",
+  "files": [
+    {
+      "source": "README.md",
+      "target": "site/generated/README.md",
+      "bytes": 2585
+    },
+    {
+      "source": "skills/x-virality/README.md",
+      "target": "site/generated/skills__x-virality__README.md",
+      "bytes": 2209
+    },
+    {
+      "source": "docs/local-setup.md",
+      "target": "site/generated/docs__local-setup.md",
+      "bytes": 1192
+    },
+    {
+      "source": "docs/architecture-map.md",
+      "target": "site/generated/docs__architecture-map.md",
+      "bytes": 1627
+    },
+    {
+      "source": "docs/domain-map.md",
+      "target": "site/generated/docs__domain-map.md",
+      "bytes": 2355
+    }
+  ]
+}

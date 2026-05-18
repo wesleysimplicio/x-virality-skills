@@ -146,6 +146,7 @@ def test_generated_tota_json_parses():
     data = json.loads(artifacts[tota_path])
     assert data["name"] == "x-virality"
     assert len(data["references"]) > 0
+    assert all("\\" not in path for path in data["references"])
 
 
 # ---------------------------------------------------------------------------

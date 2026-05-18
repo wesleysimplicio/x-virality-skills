@@ -24,9 +24,9 @@ npm install
 ## Validate
 
 ```bash
-x-virality-verify-refs
-x-virality-generate-agents --check
-pytest -v
+python -m x_virality_tools.verify_refs
+python -m x_virality_tools.generate_agents --check
+python -m pytest -v
 npx playwright test --project=chromium
 ```
 
@@ -34,9 +34,9 @@ npx playwright test --project=chromium
 
 | Output | Location | How to check |
 |---|---|---|
-| Generated manifests | `AGENTS.md`, `tota.skill.json` | `x-virality-generate-agents --check` |
-| Source reference audit | terminal output | `x-virality-verify-refs` |
-| Unit/regression suite | `pytest` summary | `pytest -v` |
+| Generated manifests | `AGENTS.md`, `tota.skill.json` | `python -m x_virality_tools.generate_agents --check` |
+| Source reference audit | terminal output | `python -m x_virality_tools.verify_refs` |
+| Unit/regression suite | `pytest` summary | `python -m pytest -v` |
 | Browser smoke artifacts | `playwright-report/`, `test-results/` | `npx playwright test --project=chromium` |
 
 ## Evidence

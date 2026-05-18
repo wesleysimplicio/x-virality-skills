@@ -49,7 +49,7 @@ graph LR
 | Linguagem / runtime | unknown |
 | Package manager | npm |
 | Testes | not detected |
-| E2E / evidence | BASE_URL=http://localhost:3000 npx playwright test --project=chromium |
+| E2E / evidence | npx playwright test --project=chromium |
 | Build | not detected |
 
 ## 6. Notas de evolução
