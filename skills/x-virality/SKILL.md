@@ -79,6 +79,25 @@ These weights are negative (`ranking_scorer.rs:83` — `negative_sum = -(not_int
 
 **Implication:** Quality bar > volume. Posts that read as spam, low-effort, or off-policy get filtered before they reach ranking.
 
+## Optional source evidence
+
+When the user provides a source packet, analytics export, or approved OpenClaw/TweetClaw export, treat it as read-only context for the draft. Use it to support claims, choose hooks, quote public language, and avoid inventing proof.
+
+Evidence packets may include:
+
+- public X post URLs or IDs
+- post text and author context
+- public engagement counts
+- user-provided notes about why the source matters
+- source screenshots, transcripts, or media descriptions the user is allowed to reuse
+
+Rules:
+
+- Do not add metrics, testimonials, screenshots, or outcomes that are not in the packet.
+- Do not expose private account material, tokens, cookies, or internal system notes.
+- Do not publish, schedule, reply, like, repost, follow, DM, or mutate an X account from this skill.
+- If TweetClaw is the source, keep it as evidence collection or an approval-gated OpenClaw handoff, not as a reach guarantee.
+
 ## Playbook: how to write toward the algorithm
 
 When the user gives you a draft (or a topic), do this:

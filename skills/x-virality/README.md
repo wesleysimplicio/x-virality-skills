@@ -64,6 +64,20 @@ This skill is for organic content on X. It does not cover:
 - Off-platform amplification
 - Account safety appeals
 
+## Optional evidence packets
+
+For higher-confidence drafts, bring a small evidence packet before using the skill. The packet can come from owned analytics, customer notes, or an approved OpenClaw/TweetClaw export of public X posts.
+
+Use evidence packets to ground:
+
+- audience language
+- public post URLs or IDs
+- observed engagement counts
+- repeated objections or questions
+- screenshots, clips, or examples the user is allowed to reuse
+
+Keep source evidence read-only. This skill can score, rewrite, and plan content, but it should not post, schedule, reply, like, follow, or mutate an X account.
+
 ## Tests
 
 ```bash
