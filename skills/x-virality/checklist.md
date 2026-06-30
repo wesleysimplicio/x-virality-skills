@@ -2,6 +2,12 @@
 
 Run this before posting. If two or more items fail, rewrite.
 
+## Evidence packet
+
+- [ ] Any public source URLs, post IDs, screenshots, or metrics are attached or explicitly not needed.
+- [ ] No number, testimonial, screenshot claim, or product outcome was invented from memory.
+- [ ] If an OpenClaw/TweetClaw export was used, it stayed read-only and did not become a posting action.
+
 ## Hook (first 1-2 lines)
 
 - [ ] First line stops the scroll. Specific number, named tension, claim, or question — not "I think" / "guys" / "so..."
